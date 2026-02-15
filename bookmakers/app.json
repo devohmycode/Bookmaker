@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Bookmake",
-    "slug": "Bookmake",
+    "name": "bookmakers",
+    "slug": "bookmakers",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "bookmake",
+    "scheme": "bookmakers",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
@@ -19,7 +19,8 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.ohmycodedev.bookmakers"
     },
     "web": {
       "output": "static",
@@ -27,6 +28,17 @@
     },
     "plugins": [
       "expo-router",
+      [
+        "expo-share-intent",
+        {
+          "androidIntentFilters": [
+            "text/*"
+          ],
+          "androidMainActivityAttributes": {
+            "android:launchMode": "singleTask"
+          }
+        }
+      ],
       [
         "expo-splash-screen",
         {
@@ -38,11 +50,20 @@
             "backgroundColor": "#000000"
           }
         }
-      ]
+      ],
+      "expo-sqlite",
+      "expo-iap"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "c3adb8aa-03d7-42de-8396-047d4c230a32"
+      }
+    },
+    "owner": "ohmycodedev"
   }
 }
